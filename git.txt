@@ -1,0 +1,55 @@
+# 1️⃣ Remove all staged files (if you added something by mistake like myenv/)
+git reset
+
+
+# 2️⃣ Create a .gitignore file manually in project root
+# This file tells Git to ignore unnecessary files like:
+# - virtual environment
+# - cache files
+# - environment variables
+# Example content of .gitignore:
+#
+# myenv/
+# __pycache__/
+# *.pyc
+# .env
+# venv/
+#
+# This keeps your repo clean and professional.
+
+
+# 3️⃣ Add all project files to staging area (except ignored ones)
+git add .
+# Moves files from Working Directory → Staging Area
+
+
+# 4️⃣ Create first commit (snapshot of project)
+git commit -m "Initial commit"
+# Saves staged files into local Git repository
+
+
+# 5️⃣ Create requirements.txt file
+pip freeze > requirements.txt
+# Stores all installed Python packages with versions
+# So others can install dependencies using:
+# pip install -r requirements.txt
+
+
+# 6️⃣ Add requirements.txt to staging
+git add requirements.txt
+
+
+# 7️⃣ Commit requirements file
+git commit -m "Add requirements"
+# Now your repo contains both code + dependencies list
+
+
+# 8️⃣ Rename branch to main (modern Git standard)
+git branch -M main
+
+
+# 9️⃣ Push project to GitHub
+git push -u origin main
+# origin = GitHub repo
+# main = branch name
+# -u = set upstream (so next time you can just run 'git push')
